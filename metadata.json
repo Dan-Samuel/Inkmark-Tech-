@@ -1,0 +1,6 @@
+{
+  "name": "Inkmark Tech",
+  "description": "High-converting digital agency website for Inkmark Tech featuring categorized services, NGN/USD pricing, studio process, FAQ, and project inquiry.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

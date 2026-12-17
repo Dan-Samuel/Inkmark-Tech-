@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Primary SEO Meta Tags -->
+  <title>Inkmark Tech — Web Development, UI/UX Design &amp; Brand Systems</title>
+  <meta
+    name="description"
+    content="Inkmark Tech designs and engineers high-craft websites, product interfaces, and brand systems—delivered on fixed scopes with transparent pricing."
+  />
+  <meta name="theme-color" content="#090A0D" />
+
+  <!-- Open Graph / Social Sharing Metadata -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Inkmark Tech — Web Development, UI/UX Design &amp; Brand Systems" />
+  <meta
+    property="og:description"
+    content="Technology, interfaces &amp; brand systems built with quiet authority. Transparent NGN and USD fixed-scope engagements."
+  />
+  <meta property="og:url" content="https://inkmarktech.com/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Inkmark Tech — Web Development, UI/UX Design &amp; Brand Systems" />
+  <meta
+    name="twitter:description"
+    content="Inkmark Tech designs and engineers high-craft websites, product interfaces, and brand systems—delivered on fixed scopes with transparent pricing."
+  />
+
+  <!-- Prevent theme flash on initial render -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('inkmark-theme');
+        var prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+        var theme = saved === 'light' || saved === 'dark' ? saved : (prefersLight ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+
+  <!-- Quiet Editorial Typography: Plus Jakarta Sans, Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Standalone Vanilla Stylesheet -->
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- =====================================================================
+       EDITORIAL MASTHEAD NAVBAR (Sticky Top Bar)
+  ====================================================================== -->
+  <header class="site-header" id="site-header">
+    <div class="page-wrap">
+      <div class="container header-inner">
+        <!-- Left: Minimalist Editorial Wordmark -->
+        <a href="#hero" class="brand" aria-label="Inkmark Tech — Return to top">
+          <svg
+            class="brand-mark"
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <rect class="logo-frame" x="0.75" y="0.75" width="22.5" height="22.5" stroke-width="1.25" />
+            <path class="logo-ink" d="M6.5 17.5V6.5H10V17.5H6.5Z" />
+            <path class="logo-accent" d="M12.25 6.5H17.5L12.25 13V6.5Z" />
+            <path class="logo-ink" d="M12.25 14L17.5 17.5H12.25V14Z" />
+          </svg>
+          <span class="brand-wordmark">INKMARK TECH</span>
+        </a>
+
+        <!-- Center: Clean Editorial Navigation -->
+        <nav class="primary-nav" aria-label="Primary navigation">
+          <a href="#services" class="nav-link">Services</a>
+          <a href="#process" class="nav-link">Process</a>
+          <a href="#standards" class="nav-link">Standards</a>
+          <a href="#faq" class="nav-link">FAQ</a>
+        </nav>
+
+        <!-- Right: Theme Toggle + Sharp Inquire Action + Mobile Trigger -->
+        <div class="header-actions">
+          <button
+            type="button"
+            class="theme-toggle"
+            id="theme-toggle"
+            aria-label="Switch to light mode"
+            title="Toggle light or dark mode"
+          >
+            <svg
+              class="icon-sun"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2" />
+              <path d="M12 20v2" />
+              <path d="m4.93 4.93 1.41 1.41" />
+              <path d="m17.66 17.66 1.41 1.41" />
+              <path d="M2 12h2" />
+              <path d="M20 12h2" />
+              <path d="m6.34 17.66-1.41 1.41" />
+              <path d="m19.07 4.93-1.41 1.41" />
+            </svg>
+            <svg
+              class="icon-moon"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+          </button>
+
+          <a href="#contact" class="btn-inquire nav-cta">Inquire</a>
+
+          <button
+            type="button"
+            class="menu-toggle"
+            id="menu-toggle"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-nav"
+          >
+            <span class="menu-bar" aria-hidden="true"></span>
+            <span class="menu-bar" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
+      <div class="page-wrap">
+        <div class="container mobile-nav-inner">
+          <a href="#services" class="mobile-nav-link"><span>01</span> Services &amp; Pricing</a>
+          <a href="#process" class="mobile-nav-link"><span>02</span> Process</a>
+          <a href="#standards" class="mobile-nav-link"><span>03</span> Standards</a>
+          <a href="#faq" class="mobile-nav-link"><span>04</span> FAQ</a>
+          <div class="mobile-nav-action">
+            <a href="#contact" class="btn-inquire">Inquire</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- ===================================================================
+         FULL-VIEWPORT HERO SECTION (100svh Frame with Header)
+    ==================================================================== -->
+    <section class="hero" id="hero" aria-labelledby="hero-heading">
+      <div class="hero-ambient-glow" aria-hidden="true"></div>
+      <canvas id="hero-particles" class="hero-canvas" aria-hidden="true"></canvas>
+
+      <div class="page-wrap hero-frame">
+        <div class="container hero-stage">
+          <!-- Asymmetric Editorial Centerpiece -->
+          <div class="hero-centerpiece">
+            <p class="mono-label hero-issue">INDEX 2026 — WEB • UI/UX • BRAND SYSTEMS</p>
+
+            <h1 id="hero-heading" class="hero-title">
+              Technology, interfaces &amp; brand systems built with quiet authority.
+            </h1>
+
+            <div class="hero-subrow">
+              <p class="hero-subtitle">
+                Inkmark Tech designs and engineers high-craft websites, product interfaces, and
+                brand systems—delivered on fixed scopes with transparent pricing.
+              </p>
+
+              <div class="hero-links">
+                <a href="#services" class="editorial-link editorial-link-primary">Explore Catalog</a>
+                <a href="#contact" class="editorial-link" id="hero-quote-btn">Start a Project</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Hero Anchor Bar pinned cleanly to 100svh base -->
+          <div class="hero-anchor-bar" aria-label="Studio disciplines">
+            <div class="hero-disciplines">
+              <span>01 / WEB ENGINEERING</span>
+              <span>02 / INTERFACE SYSTEMS</span>
+              <span>03 / BRAND ARCHITECTURE</span>
+            </div>
+            <a href="#services" class="hero-scroll-cue" aria-label="Scroll to services catalog">SCROLL</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         01 / CATALOG — SERVICES & PRICING
+    ==================================================================== -->
+    <section class="editorial-section" id="services" aria-labelledby="services-heading">
+      <div class="page-wrap">
+        <div class="container editorial-split">
+          <!-- Left Margin Column -->
+          <aside class="section-margin" data-reveal>
+            <p class="mono-label section-index">01 / CATALOG</p>
+            <h2 id="services-heading" class="section-title">Services &amp; Pricing</h2>
+            <p class="section-note">
+              Modular, fixed-scope engagements priced in NGN or USD. Select any package to
+              pre-fill your project brief.
+            </p>
+          </aside>
+
+          <!-- Right Content Column -->
+          <div class="section-content">
+            <!-- Minimalist Utility Bar: Underlined Tabs + Monospace Currency Switch -->
+            <div class="catalog-utility" data-reveal>
+              <div
+                class="filter-tabs"
+                role="tablist"
+                aria-label="Filter service packages by category"
+              >
+                <button
+                  type="button"
+                  class="filter-tab is-active"
+                  role="tab"
+                  aria-selected="true"
+                  data-filter="all"
+                >
+                  All
+                </button>
+                <button
+                  type="button"
+                  class="filter-tab"
+                  role="tab"
+                  aria-selected="false"
+                  data-filter="web-development"
+                >
+                  Web Dev
+                </button>
+                <button
+                  type="button"
+                  class="filter-tab"
+                  role="tab"
+                  aria-selected="false"
+                  data-filter="ui-ux"
+                >
+                  UI/UX
+                </button>
+                <button
+                  type="button"
+                  class="filter-tab"
+                  role="tab"
+                  aria-selected="false"
+                  data-filter="branding"
+                >
+                  Branding
+                </button>
+                <button
+                  type="button"
+                  class="filter-tab"
+                  role="tab"
+                  aria-selected="false"
+                  data-filter="bundles"
+                >
+                  Bundles
+                </button>
+              </div>
+
+              <div class="currency-switch" role="group" aria-label="Select currency">
+                <button
+                  type="button"
+                  class="currency-btn is-active"
+                  data-currency="NGN"
+                  aria-pressed="true"
+                >
+                  NGN ₦
+                </button>
+                <span class="currency-divider" aria-hidden="true">/</span>
+                <button
+                  type="button"
+                  class="currency-btn"
+                  data-currency="USD"
+                  aria-pressed="false"
+                >
+                  USD $
+                </button>
+              </div>
+            </div>
+
+            <p class="sr-only" id="catalog-status" aria-live="polite"></p>
+
+            <!-- Hairline-Separated Editorial Rows (All 8 Packages) -->
+            <div class="catalog-list" id="catalog-list">
+              <!-- 1. Launch Landing Page -->
+              <article
+                class="catalog-row"
+                data-category="web-development"
+                data-package-id="launch-landing-page"
+                data-reveal
+              >
+                <div class="catalog-main">
+                  <span class="mono-micro">Web Dev</span>
+                  <h3 class="catalog-title">Launch Landing Page</h3>
+                  <p class="catalog-desc">Best for startups &amp; product launches.</p>
+                  <ul class="mono-tags" aria-label="Deliverables">
+                    <li>Responsive single-page build</li>
+                    <li>High-contrast UI polish</li>
+                    <li>Inquiry form integration</li>
+                    <li>Foundational SEO setup</li>
+                  </ul>
+                </div>
+                <div class="catalog-aside">
+                  <div class="catalog-figures">
+                    <span class="catalog-turnaround">4–6 DAYS</span>
+                    <span class="service-price" data-ngn="₦120,000" data-usd="$120">₦120,000</span>
+                  </div>
+                  <button
+                    type="button"
+                    class="row-select-btn select-package-btn"
+                    data-select-package="launch-landing-page"
+                  >
+                    <span>Select</span>
+                  </button>
+                </div>
+              </article>
+
+              <!-- 2. Business Website (Up to 5 Pages) -->
+              <article
+                class="catalog-row"
+                data-category="web-development"
+                data-package-id="business-website"
+                data-reveal
+              >
+                <div class="catalog-main">
+                  <span class="mono-micro">Web Dev</span>
+                  <h3 class="catalog-title">Business Website (Up to 5 Pages)</h3>
+                  <p class="catalog-desc">Best for growing businesses.</p>
+                  <ul class="mono-tags" aria-label="Deliverables">
+                    <li>Custom multi-page frontend</li>
+                    <li>Mobile-first layout</li>
+                    <li>Speed optimization</li>
+                    <li>Live deployment assistance</li>
+                  </ul>
+                </div>
+                <div class="catalog-aside">
+                  <div class="catalog-figures">
+                    <span class="catalog-turnaround">1–2 WEEKS</span>
+                    <span class="service-price" data-ngn="₦250,000" data-usd="$250">₦250,000</span>
+                  </div>
+                  <button
+                    type="button"
+                    class="row-select-btn select-package-btn"
+                    data-select-package="business-website"
+                  >
+                    <span>Select</span>
+                  </button>
+                </div>
+              </article>
+
+              <!-- 3. Custom Web App Interface -->
+              <article
+                class="catalog-row"
+                data-category="web-development"
+                data-package-id="custom-web-app-interface"
+                data-reveal
+              >
+                <div class="catalog-main">
+                  <span class="mono-micro">Web Dev</span>
+                  <h3 class="catalog-title">Custom Web App Interface</h3>
+                  <p class="catalog-desc">Best for SaaS, platforms &amp; dashboards.</p>
+                  <ul class="mono-tags" aria-label="Deliverables">
+                    <li>Clean HTML/CSS/JS architecture</li>
+                    <li>Modular components</li>
+                    <li>API-ready data views</li>
+                  </ul>
+                </div>
+                <div class="catalog-aside">
+                  <div class="catalog-figures">
+                    <span class="catalog-turnaround">2–3 WEEKS</span>
+                    <span class="service-price" data-ngn="₦400,000+" data-usd="$400+">₦400,000+</span>
+                  </div>
+                  <button
+                    type="button"
+                    class="row-select-btn select-package-btn"
+                    data-select-package="custom-web-app-interface"
+                  >
+                    <span>Select</span>
+                  </button>
+                </div>
+              </article>
+
+              <!-- 4. UI/UX Audit & Screen Revamp -->
+              <article
+                class="catalog-row"
+                data-category="ui-ux"
+                data-package-id="ui-ux-audit"
+                data-reveal
+              >
+                <div class="catalog-main">
+                  <span class="mono-micro">UI/UX</span>
+                  <h3 class="catalog-title">UI/UX Audit &amp; Screen Revamp</h3>
+                  <p class="catalog-desc">Best for improving existing products.</p>
+                  <ul class="mono-tags" aria-label="Deliverables">
+                    <li>Full usability review</li>
+                    <li>Conversion bottleneck report</li>
+                    <li>Up to 5 redesigned Figma screens</li>
+                  </ul>
+                </div>
+                <div class="catalog-aside">
+                  <div class="catalog-figures">
+                    <span class="catalog-turnaround">3–5 DAYS</span>
+                    <span class="service-price" data-ngn="₦100,000" data-usd="$100">₦100,000</span>
+                  </div>
+                  <button
+                    type="button"
+                    class="row-select-btn select-package-btn"
+                    data-select-package="ui-ux-audit"
+                  >
+                    <span>Select</span>
+                  </button>
+                </div>
+              </article>
+
+              <!-- 5. Full Product UI/UX Design -->
+              <article
+                class="catalog-row"
+                data-category="ui-ux"
+                data-package-id="full-product-ui-ux"
+                data-reveal
+              >
+                <div class="catalog-main">
+                  <span class="mono-micro">UI/UX</span>
+                  <h3 class="catalog-title">Full Product UI/UX Design</h3>
+                  <p class="catalog-desc">Best for web &amp; mobile apps.</p>
+                  <ul class="mono-tags" aria-label="Deliverables">
+                    <li>User flows &amp; wireframes</li>
+                    <li>High-fidelity Figma design system</li>
+                    <li>Interactive clickable prototype</li>
+                  </ul>
+                </div>
+                <div class="catalog-aside">
+                  <div class="catalog-figures">
+                    <span class="catalog-turnaround">1–2 WEEKS</span>
+                    <span class="service-price" data-ngn="₦250,000" data-usd="$250">₦250,000</span>
+                  </div>
+                  <button
+                    type="button"
+                    class="row-select-btn select-package-btn"
+                    data-select-package="full-product-ui-ux"
+                  >
+                    <span>Select</span>
+                  </button>
+                </div>
+              </article>
+
+              <!-- 6. Brand Identity Kit -->
+              <article
+                class="catalog-row"
+                data-category="branding"
+                data-package-id="brand-identity-kit"
+                data-reveal
+              >
+                <div class="catalog-main">
+                  <span class="mono-micro">Branding</span>
+                  <h3 class="catalog-title">Brand Identity Kit</h3>
+                  <p class="catalog-desc">Best for new ventures &amp; rebrands.</p>
+                  <ul class="mono-tags" aria-label="Deliverables">
+                    <li>Primary &amp; secondary logo suite</li>
+                    <li>Color &amp; typography system</li>
+                    <li>Mini brand style guide</li>
+                  </ul>
+                </div>
+                <div class="catalog-aside">
+                  <div class="catalog-figures">
+                    <span class="catalog-turnaround">4–6 DAYS</span>
+                    <span class="service-price" data-ngn="₦80,000" data-usd="$80">₦80,000</span>
+                  </div>
+                  <button
+                    type="button"
+                    class="row-select-btn select-package-btn"
+                    data-select-package="brand-identity-kit"
+                  >
+                    <span>Select</span>
+                  </button>
+                </div>
+              </article>
+
+              <!-- 7. Social & Launch Promo Pack -->
+              <article
+                class="catalog-row"
+                data-category="branding"
+                data-package-id="social-launch-promo-pack"
+                data-reveal
+              >
+                <div class="catalog-main">
+                  <span class="mono-micro">Branding</span>
+                  <h3 class="catalog-title">Social &amp; Launch Promo Pack</h3>
+                  <p class="catalog-desc">Best for campaigns &amp; announcements.</p>
+                  <ul class="mono-tags" aria-label="Deliverables">
+                    <li>6–8 cohesive launch graphics</li>
+                    <li>Campaign &amp; ad banners</li>
+                    <li>Production-ready social templates</li>
+                  </ul>
+                </div>
+                <div class="catalog-aside">
+                  <div class="catalog-figures">
+                    <span class="catalog-turnaround">3–4 DAYS</span>
+                    <span class="service-price" data-ngn="₦60,000" data-usd="$60">₦60,000</span>
+                  </div>
+                  <button
+                    type="button"
+                    class="row-select-btn select-package-btn"
+                    data-select-package="social-launch-promo-pack"
+                  >
+                    <span>Select</span>
+                  </button>
+                </div>
+              </article>
+
+              <!-- 8. Founder Launch Pack (Subtle Left Accent Rule) -->
+              <article
+                class="catalog-row catalog-row-featured"
+                data-category="bundles"
+                data-package-id="founder-launch-pack"
+                data-reveal
+              >
+                <div class="catalog-main">
+                  <div class="catalog-meta-line">
+                    <span class="mono-micro">Bundles</span>
+                    <span class="mono-sep" aria-hidden="true">/</span>
+                    <span class="mono-accent-flag">Popular Bundle</span>
+                  </div>
+                  <h3 class="catalog-title">Founder Launch Pack</h3>
+                  <p class="catalog-desc">
+                    Best for launching from scratch—complete Brand Identity Kit + custom Launch
+                    Landing Page at a bundled rate.
+                  </p>
+                  <ul class="mono-tags" aria-label="Deliverables">
+                    <li>Complete Brand Identity Kit</li>
+                    <li>Custom Launch Landing Page</li>
+                    <li>Unified visual direction</li>
+                  </ul>
+                </div>
+                <div class="catalog-aside">
+                  <div class="catalog-figures">
+                    <span class="catalog-turnaround">7–10 DAYS</span>
+                    <span class="service-price" data-ngn="₦180,000" data-usd="$180">₦180,000</span>
+                  </div>
+                  <button
+                    type="button"
+                    class="row-select-btn row-select-featured select-package-btn"
+                    data-select-package="founder-launch-pack"
+                  >
+                    <span>Select</span>
+                  </button>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         02 / METHOD — HOW WE WORK (Numbered Editorial Rows)
+    ==================================================================== -->
+    <section class="editorial-section" id="process" aria-labelledby="process-heading">
+      <div class="page-wrap">
+        <div class="container editorial-split">
+          <aside class="section-margin" data-reveal>
+            <p class="mono-label section-index">02 / METHOD</p>
+            <h2 id="process-heading" class="section-title">How We Work</h2>
+            <p class="section-note">
+              Four disciplined milestones from initial scope to live production handover.
+            </p>
+          </aside>
+
+          <div class="section-content">
+            <ol class="process-list">
+              <li class="process-row" data-reveal>
+                <span class="process-num" aria-hidden="true">01</span>
+                <div class="process-body">
+                  <h3 class="process-title">Discovery &amp; Scope</h3>
+                  <p class="process-copy">
+                    Align on business objectives, technical requirements, timeline, and exact
+                    deliverables before design or engineering begins.
+                  </p>
+                </div>
+              </li>
+
+              <li class="process-row" data-reveal>
+                <span class="process-num" aria-hidden="true">02</span>
+                <div class="process-body">
+                  <h3 class="process-title">Wireframe &amp; Visual Direction</h3>
+                  <p class="process-copy">
+                    Establish information architecture, typographic hierarchy, and
+                    high-contrast visual concepts calibrated to your market.
+                  </p>
+                </div>
+              </li>
+
+              <li class="process-row" data-reveal>
+                <span class="process-num" aria-hidden="true">03</span>
+                <div class="process-body">
+                  <h3 class="process-title">Build &amp; Refine</h3>
+                  <p class="process-copy">
+                    Engineer clean, responsive code or craft high-fidelity interface systems
+                    with structured feedback rounds.
+                  </p>
+                </div>
+              </li>
+
+              <li class="process-row" data-reveal>
+                <span class="process-num" aria-hidden="true">04</span>
+                <div class="process-body">
+                  <h3 class="process-title">Launch &amp; Handover</h3>
+                  <p class="process-copy">
+                    Deploy to production, configure technical SEO and infrastructure
+                    essentials, and transfer full source assets.
+                  </p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         03 / PRINCIPLES — OPERATING STANDARDS (2x2 Hairline Typographic Grid)
+    ==================================================================== -->
+    <section class="editorial-section" id="standards" aria-labelledby="standards-heading">
+      <div class="page-wrap">
+        <div class="container editorial-split">
+          <aside class="section-margin" data-reveal>
+            <p class="mono-label section-index">03 / PRINCIPLES</p>
+            <h2 id="standards-heading" class="section-title">Operating Standards</h2>
+            <p class="section-note">
+              Four baseline commitments upheld across every codebase, interface, and brand system.
+            </p>
+          </aside>
+
+          <div class="section-content">
+            <div class="standards-matrix" data-reveal>
+              <article class="matrix-cell">
+                <span class="mono-micro">01</span>
+                <h3 class="matrix-title">Mobile-First Velocity</h3>
+                <p class="matrix-copy">
+                  Lightweight vanilla code engineered for fast initial paint and crisp
+                  responsiveness across mobile, tablet, and desktop viewports.
+                </p>
+              </article>
+
+              <article class="matrix-cell">
+                <span class="mono-micro">02</span>
+                <h3 class="matrix-title">Semantic SEO Architecture</h3>
+                <p class="matrix-copy">
+                  Clean HTML5 document structure, disciplined heading hierarchy, accessible
+                  controls, and essential metadata built in from day one.
+                </p>
+              </article>
+
+              <article class="matrix-cell">
+                <span class="mono-micro">03</span>
+                <h3 class="matrix-title">Complete Asset Ownership</h3>
+                <p class="matrix-copy">
+                  Full handover of production source code, Figma design systems, and brand
+                  files upon project completion.
+                </p>
+              </article>
+
+              <article class="matrix-cell">
+                <span class="mono-micro">04</span>
+                <h3 class="matrix-title">Zero-Middleman Execution</h3>
+                <p class="matrix-copy">
+                  Collaborate directly with the engineers and designers building your
+                  project—clear communication, rapid iteration, and zero agency bloat.
+                </p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         04 / QUESTIONS — FAQ ACCORDION
+    ==================================================================== -->
+    <section class="editorial-section" id="faq" aria-labelledby="faq-heading">
+      <div class="page-wrap">
+        <div class="container editorial-split">
+          <aside class="section-margin" data-reveal>
+            <p class="mono-label section-index">04 / QUESTIONS</p>
+            <h2 id="faq-heading" class="section-title">Frequently Asked</h2>
+            <p class="section-note">
+              Straightforward terms covering payments, custom scopes, revisions, and hosting.
+            </p>
+          </aside>
+
+          <div class="section-content">
+            <div class="faq-list" data-reveal>
+              <!-- FAQ 1 -->
+              <article class="faq-item is-open">
+                <h3 class="faq-question-heading">
+                  <button
+                    type="button"
+                    class="faq-trigger"
+                    aria-expanded="true"
+                    aria-controls="faq-panel-1"
+                    id="faq-trigger-1"
+                  >
+                    <span>How does payment work?</span>
+                    <span class="faq-plus" aria-hidden="true"></span>
+                  </button>
+                </h3>
+                <div
+                  class="faq-panel"
+                  id="faq-panel-1"
+                  role="region"
+                  aria-labelledby="faq-trigger-1"
+                >
+                  <div class="faq-panel-inner">
+                    <p>
+                      Projects run on a 50/50 milestone split—50% deposit to initiate production
+                      and lock your schedule, and 50% upon final approval prior to source file
+                      and deployment handover.
+                    </p>
+                  </div>
+                </div>
+              </article>
+
+              <!-- FAQ 2 -->
+              <article class="faq-item">
+                <h3 class="faq-question-heading">
+                  <button
+                    type="button"
+                    class="faq-trigger"
+                    aria-expanded="false"
+                    aria-controls="faq-panel-2"
+                    id="faq-trigger-2"
+                  >
+                    <span>Can I combine web, UI/UX, and branding into a custom scope?</span>
+                    <span class="faq-plus" aria-hidden="true"></span>
+                  </button>
+                </h3>
+                <div
+                  class="faq-panel"
+                  id="faq-panel-2"
+                  role="region"
+                  aria-labelledby="faq-trigger-2"
+                >
+                  <div class="faq-panel-inner">
+                    <p>
+                      Yes. Most clients pair brand architecture with interface design and web
+                      engineering. Select Custom Project in the inquiry form and we will
+                      structure a unified quote.
+                    </p>
+                  </div>
+                </div>
+              </article>
+
+              <!-- FAQ 3 -->
+              <article class="faq-item">
+                <h3 class="faq-question-heading">
+                  <button
+                    type="button"
+                    class="faq-trigger"
+                    aria-expanded="false"
+                    aria-controls="faq-panel-3"
+                    id="faq-trigger-3"
+                  >
+                    <span>How many revision rounds are included?</span>
+                    <span class="faq-plus" aria-hidden="true"></span>
+                  </button>
+                </h3>
+                <div
+                  class="faq-panel"
+                  id="faq-panel-3"
+                  role="region"
+                  aria-labelledby="faq-trigger-3"
+                >
+                  <div class="faq-panel-inner">
+                    <p>
+                      Every package includes two structured revision rounds per milestone so
+                      feedback stays focused and delivery timelines remain predictable.
+                    </p>
+                  </div>
+                </div>
+              </article>
+
+              <!-- FAQ 4 -->
+              <article class="faq-item">
+                <h3 class="faq-question-heading">
+                  <button
+                    type="button"
+                    class="faq-trigger"
+                    aria-expanded="false"
+                    aria-controls="faq-panel-4"
+                    id="faq-trigger-4"
+                  >
+                    <span>Do you help with domain names and hosting?</span>
+                    <span class="faq-plus" aria-hidden="true"></span>
+                  </button>
+                </h3>
+                <div
+                  class="faq-panel"
+                  id="faq-panel-4"
+                  role="region"
+                  aria-labelledby="faq-trigger-4"
+                >
+                  <div class="faq-panel-inner">
+                    <p>
+                      Yes. We guide you through domain registration, DNS configuration, SSL
+                      security, and modern cloud deployment so your platform runs reliably from
+                      day one.
+                    </p>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         05 / INQUIRIES — PROJECT BRIEF & DIRECT CONTACT
+    ==================================================================== -->
+    <section class="editorial-section" id="contact" aria-labelledby="contact-heading">
+      <div class="page-wrap">
+        <div class="container editorial-split">
+          <!-- Left Margin Column + Direct Contact Channels -->
+          <aside class="section-margin" data-reveal>
+            <p class="mono-label section-index">05 / INQUIRIES</p>
+            <h2 id="contact-heading" class="section-title">Project Inquiry</h2>
+            <p class="section-note">
+              Share your project scope and target timeline. Replies arrive within 24 hours with
+              clear next steps.
+            </p>
+
+            <div class="direct-channels">
+              <div class="channel-row">
+                <span class="mono-micro">RESPONSE</span>
+                <span class="channel-val">Within 24 hours</span>
+              </div>
+
+              <div class="channel-row">
+                <span class="mono-micro">DIRECT EMAIL</span>
+                <div class="email-inline">
+                  <a
+                    href="mailto:hello@inkmarktech.com"
+                    class="channel-link"
+                    data-site-email
+                  >
+                    hello@inkmarktech.com
+                  </a>
+                  <button
+                    type="button"
+                    class="copy-btn"
+                    id="copy-email-btn"
+                    aria-label="Copy email address"
+                  >
+                    Copy
+                  </button>
+                </div>
+              </div>
+
+              <div class="channel-row channel-whatsapp">
+                <span class="mono-micro">QUICK CHAT</span>
+                <a
+                  href="https://wa.me/2348000000000"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="whatsapp-link"
+                  id="whatsapp-cta"
+                  data-whatsapp-link
+                >
+                  <span>Chat on WhatsApp</span>
+                </a>
+                <p class="whatsapp-hint" id="whatsapp-hint">
+                  Opens a pre-filled message for quick scoping.
+                </p>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Right Content Column: Clean Editorial Inquiry Form -->
+          <div class="section-content" data-reveal>
+            <form id="inquiry-form" class="editorial-form" novalidate>
+              <div class="form-grid">
+                <div class="form-field">
+                  <label for="full-name">Full Name</label>
+                  <input
+                    type="text"
+                    id="full-name"
+                    name="fullName"
+                    placeholder="Adaeze Okafor"
+                    autocomplete="name"
+                    required
+                    aria-describedby="full-name-error"
+                  />
+                  <p class="field-error" id="full-name-error" role="alert"></p>
+                </div>
+
+                <div class="form-field" id="email-field">
+                  <label for="email-address">Email Address</label>
+                  <div class="input-status-wrap">
+                    <input
+                      type="email"
+                      id="email-address"
+                      name="email"
+                      placeholder="you@company.com"
+                      autocomplete="email"
+                      required
+                      aria-describedby="email-address-error"
+                    />
+                    <span class="input-status-icon" aria-hidden="true">
+                      <svg class="status-svg status-valid-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12" />
+                      </svg>
+                      <svg class="status-svg status-error-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="9" />
+                        <line x1="12" y1="8" x2="12" y2="12" />
+                        <line x1="12" y1="16" x2="12.01" y2="16" />
+                      </svg>
+                    </span>
+                  </div>
+                  <p class="field-error" id="email-address-error" aria-live="polite"></p>
+                </div>
+              </div>
+
+              <div class="form-grid">
+                <div class="form-field">
+                  <label for="service-package">Service Package</label>
+                  <div class="select-wrap">
+                    <select
+                      id="service-package"
+                      name="servicePackage"
+                      required
+                      aria-describedby="service-package-error"
+                    >
+                      <option value="">Select a package...</option>
+                      <option
+                        value="launch-landing-page"
+                        data-name="Launch Landing Page"
+                        data-ngn="₦120,000"
+                        data-usd="$120"
+                      >
+                        Launch Landing Page — ₦120,000
+                      </option>
+                      <option
+                        value="business-website"
+                        data-name="Business Website (Up to 5 Pages)"
+                        data-ngn="₦250,000"
+                        data-usd="$250"
+                      >
+                        Business Website (Up to 5 Pages) — ₦250,000
+                      </option>
+                      <option
+                        value="custom-web-app-interface"
+                        data-name="Custom Web App Interface"
+                        data-ngn="₦400,000+"
+                        data-usd="$400+"
+                      >
+                        Custom Web App Interface — ₦400,000+
+                      </option>
+                      <option
+                        value="ui-ux-audit"
+                        data-name="UI/UX Audit & Screen Revamp"
+                        data-ngn="₦100,000"
+                        data-usd="$100"
+                      >
+                        UI/UX Audit &amp; Screen Revamp — ₦100,000
+                      </option>
+                      <option
+                        value="full-product-ui-ux"
+                        data-name="Full Product UI/UX Design"
+                        data-ngn="₦250,000"
+                        data-usd="$250"
+                      >
+                        Full Product UI/UX Design — ₦250,000
+                      </option>
+                      <option
+                        value="brand-identity-kit"
+                        data-name="Brand Identity Kit"
+                        data-ngn="₦80,000"
+                        data-usd="$80"
+                      >
+                        Brand Identity Kit — ₦80,000
+                      </option>
+                      <option
+                        value="social-launch-promo-pack"
+                        data-name="Social & Launch Promo Pack"
+                        data-ngn="₦60,000"
+                        data-usd="$60"
+                      >
+                        Social &amp; Launch Promo Pack — ₦60,000
+                      </option>
+                      <option
+                        value="founder-launch-pack"
+                        data-name="Founder Launch Pack"
+                        data-ngn="₦180,000"
+                        data-usd="$180"
+                      >
+                        Founder Launch Pack — ₦180,000
+                      </option>
+                      <option value="custom-project" data-name="Custom Project">
+                        Custom Project — Tailored Quote
+                      </option>
+                    </select>
+                  </div>
+                  <p class="field-error" id="service-package-error" role="alert"></p>
+                </div>
+
+                <div class="form-field">
+                  <label for="estimated-timeline">Estimated Timeline</label>
+                  <div class="select-wrap">
+                    <select
+                      id="estimated-timeline"
+                      name="timeline"
+                      required
+                      aria-describedby="estimated-timeline-error"
+                    >
+                      <option value="">Choose a timeline...</option>
+                      <option value="Immediate (within 1 week)">Immediate (within 1 week)</option>
+                      <option value="2–3 weeks">2–3 weeks</option>
+                      <option value="1–2 months">1–2 months</option>
+                      <option value="Flexible / Exploring">Flexible / Exploring</option>
+                    </select>
+                  </div>
+                  <p class="field-error" id="estimated-timeline-error" role="alert"></p>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="project-brief">Project Brief</label>
+                <textarea
+                  id="project-brief"
+                  name="brief"
+                  rows="4"
+                  placeholder="Outline your goals, deliverables needed, and any reference links..."
+                  required
+                  aria-describedby="project-brief-error"
+                ></textarea>
+                <p class="field-error" id="project-brief-error" role="alert"></p>
+              </div>
+
+              <div class="form-submit-row">
+                <button type="submit" class="btn-submit">Submit Project Brief</button>
+              </div>
+            </form>
+
+            <!-- Inline Confirmation View -->
+            <div
+              class="form-success"
+              id="form-success"
+              role="status"
+              aria-live="polite"
+              hidden
+            >
+              <div class="success-header">
+                <span class="success-check-badge" aria-hidden="true">
+                  <svg class="success-check-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline class="success-check-path" points="20 6 9 17 4 12" />
+                  </svg>
+                </span>
+                <p class="mono-label success-kicker">BRIEF RECORDED</p>
+              </div>
+              <h3 class="success-title">Thank you — we have received your inquiry.</h3>
+              <p class="success-message" id="success-message">
+                We will review your brief and reply within 24 hours.
+              </p>
+              <dl class="success-summary" id="success-summary"></dl>
+              <div class="success-actions">
+                <a
+                  href="https://wa.me/2348000000000"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-inquire"
+                  id="success-whatsapp-link"
+                  data-whatsapp-link
+                >
+                  Continue on WhatsApp
+                </a>
+                <button
+                  type="button"
+                  class="btn-reset-text"
+                  id="reset-inquiry-btn"
+                >
+                  Send another inquiry
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       FULL-VIEWPORT STATEMENT FOOTER (min-height: 100svh)
+       Architectural Magazine Back Cover — Zero Social Icons or Links
+  ====================================================================== -->
+  <footer class="statement-footer" aria-label="Site footer">
+    <div class="page-wrap footer-frame">
+      <div class="container footer-stage">
+        <!-- Top Band: Asymmetric 2-Column Closing Invitation -->
+        <div class="footer-top-band" data-reveal>
+          <div class="footer-invitation">
+            <p class="mono-label">COMMISSION A BUILD</p>
+            <p class="footer-headline">
+              Ready to build something enduring?
+            </p>
+          </div>
+
+          <div class="footer-direct-actions">
+            <a href="#contact" class="footer-action-row">Start a Project</a>
+            <a
+              href="https://wa.me/2348000000000"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="footer-action-row"
+              id="footer-whatsapp-cta"
+              data-whatsapp-link
+            >
+              Chat on WhatsApp
+            </a>
+            <a
+              href="mailto:hello@inkmarktech.com"
+              class="footer-action-row"
+              data-site-email
+            >
+              hello@inkmarktech.com
+            </a>
+          </div>
+        </div>
+
+        <!-- Center Band: Monumental Full-Width Display Masthead -->
+        <div class="footer-masthead-band" aria-hidden="true">
+          <p class="monumental-wordmark">INKMARK TECH</p>
+        </div>
+
+        <!-- Bottom Colophon Band: 3-Part Monospace Bar -->
+        <div class="footer-colophon">
+          <nav class="colophon-links" aria-label="Footer navigation">
+            <a href="#services">Services</a>
+            <a href="#process">Process</a>
+            <a href="#standards">Standards</a>
+            <a href="#faq">FAQ</a>
+            <a href="#contact">Inquire</a>
+          </nav>
+
+          <p class="colophon-positioning">
+            DIGITAL ENGINEERING • INTERFACE SYSTEMS • BRAND ARCHITECTURE
+          </p>
+
+          <p class="colophon-copy">© 2026 INKMARK TECH</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Standalone Vanilla JavaScript -->
+  <script src="./script.js" defer></script>
+</body>
+</html>
