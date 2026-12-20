@@ -13,7 +13,7 @@
 const SITE_CONFIG = {
   brandName: 'Inkmark Tech',
   email: 'hello@inkmarktech.com',
-  whatsappNumber: '2348000000000', // International format without '+' or spaces
+  whatsappNumber: '2348160430154', // International format without '+' or spaces
   defaultCurrency: 'NGN', // 'NGN' or 'USD'
   themeStorageKey: 'inkmark-theme',
 };
