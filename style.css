@@ -11,15 +11,19 @@
   color-scheme: dark;
 
   /* Archival Ink Dark Mode */
-  --bg: #090a0d;
-  --bg-hover: #111319;
-  --bg-surface: #0e1016;
-  --bg-input: transparent;
-  --header-bg: rgba(9, 10, 13, 0.86);
+  --bg: #08090c;
+  --bg-alt: #0f1219;
+  --bg-footer: #040507;
+  --bg-hover: #171c27;
+  --bg-surface: #08090c;
+  --bg-input: var(--bg);
+  --header-bg: rgba(8, 9, 12, 0.88);
 
-  /* Crisp Hairlines */
-  --border: #222632;
-  --border-strong: #343a4b;
+  /* Border Hierarchy: Section Rules vs. Inner Row Hairlines */
+  --border-section: rgba(255, 255, 255, 0.16);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border: var(--border-subtle);
+  --border-strong: rgba(255, 255, 255, 0.24);
 
   /* Typography Ink */
   --text: #f3f2ee;
@@ -31,7 +35,7 @@
   --accent-hover: #3b82f6;
   --accent-text: #60a5fa;
   --accent-contrast: #ffffff;
-  --accent-tint: rgba(37, 99, 235, 0.08);
+  --accent-tint: rgba(37, 99, 235, 0.11);
   --hero-glow: rgba(37, 99, 235, 0.12);
 
   /* Monumental Footer Masthead Tone */
@@ -50,7 +54,7 @@
   /* Swiss Grid & Rhythm */
   --container-max: 1160px;
   --page-gutter: clamp(1.5rem, 6vw, 5.5rem);
-  --section-pad: clamp(4.5rem, 8.5vw, 7rem);
+  --section-pad: clamp(4.5rem, 8vw, 7rem);
   --header-height: 68px;
   --radius: 3px;
 
@@ -64,14 +68,18 @@
 [data-theme='light'] {
   color-scheme: light;
 
-  --bg: #f6f5f0;
-  --bg-hover: #eeece4;
+  --bg: #f8f7f3;
+  --bg-alt: #eceae1;
+  --bg-footer: #e3e0d5;
+  --bg-hover: #e3e0d5;
   --bg-surface: #ffffff;
   --bg-input: #ffffff;
-  --header-bg: rgba(246, 245, 240, 0.88);
+  --header-bg: rgba(248, 247, 243, 0.88);
 
-  --border: #dcdad1;
-  --border-strong: #b8b5aa;
+  --border-section: rgba(18, 19, 22, 0.18);
+  --border-subtle: rgba(18, 19, 22, 0.09);
+  --border: var(--border-subtle);
+  --border-strong: rgba(18, 19, 22, 0.28);
 
   --text: #121316;
   --text-secondary: #5a5e69;
@@ -81,7 +89,7 @@
   --accent-hover: #1d4ed8;
   --accent-text: #2563eb;
   --accent-contrast: #ffffff;
-  --accent-tint: rgba(37, 99, 235, 0.055);
+  --accent-tint: rgba(37, 99, 235, 0.075);
   --hero-glow: rgba(37, 99, 235, 0.06);
 
   --masthead-ink: rgba(18, 19, 22, 0.1);
@@ -259,10 +267,10 @@ button {
   background-color: var(--header-bg);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--border-section);
   transition:
-    background-color var(--t-base) var(--ease-out),
-    border-color var(--t-base) var(--ease-out);
+    background-color 0.25s ease,
+    border-color 0.25s ease;
 }
 
 .site-header .page-wrap,
@@ -499,7 +507,10 @@ button {
   min-height: calc(100svh - var(--header-height));
   display: flex;
   flex-direction: column;
-  border-bottom: 1px solid var(--border);
+  background-color: var(--bg);
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease;
 }
 
 /* Subtle Off-Center Ambient Gradient (Fades to Transparent Above Bottom Hairline) */
@@ -625,7 +636,7 @@ button {
   justify-content: space-between;
   gap: 24px;
   padding-block: 18px;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--border-subtle);
   font-family: var(--font-mono);
   font-size: 0.72rem;
   letter-spacing: 0.08em;
@@ -657,11 +668,25 @@ button {
    5. ASYMMETRIC 12-COLUMN EDITORIAL SPLIT SECTIONS
 ---------------------------------------------------------------------------- */
 .editorial-section {
+  width: 100%;
   padding-block: var(--section-pad);
+  background-color: var(--bg);
+  border-top: 1px solid var(--border-section);
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease;
 }
 
-.editorial-section + .editorial-section {
-  border-top: 1px solid var(--border);
+/* Full-Bleed Alternating Surface Bands */
+#services,
+#standards,
+#contact {
+  background-color: var(--bg-alt);
+}
+
+#process,
+#faq {
+  background-color: var(--bg);
 }
 
 .editorial-split {
@@ -678,6 +703,17 @@ button {
 
 .section-index {
   margin-bottom: 14px;
+}
+
+/* Editorial Section Marker Tick (48px × 2px Electric Blue) */
+.section-index::before,
+.footer-invitation .mono-label::before {
+  content: '';
+  display: block;
+  width: 48px;
+  height: 2px;
+  margin-bottom: 14px;
+  background-color: var(--accent);
 }
 
 .section-title {
@@ -704,7 +740,7 @@ button {
   justify-content: space-between;
   gap: 16px 24px;
   padding-bottom: 14px;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 /* Minimalist Underlined Category Tabs */
@@ -738,6 +774,7 @@ button {
   background-color: var(--accent);
   transform: scaleX(0);
   transform-origin: left center;
+  z-index: 1;
   transition: transform var(--t-fast) var(--ease-out);
 }
 
@@ -805,9 +842,9 @@ button {
   gap: 20px 32px;
   padding: 1.6rem 1rem;
   margin-inline: -1rem;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--border-subtle);
   transition:
-    border-color var(--t-fast) var(--ease-out),
+    border-color 0.25s ease,
     opacity 190ms var(--ease-out),
     transform 190ms var(--ease-out);
 }
@@ -859,14 +896,26 @@ button {
   display: none;
 }
 
-/* Founder Launch Pack: Subtle Left Accent Rule (No Heavy Box) */
+/* Founder Launch Pack: Crisp Left Accent Rule & Distinct Band Tint */
 .catalog-row-featured {
   border-left: 2px solid var(--accent);
+  border-right: 1px solid rgba(37, 99, 235, 0.2);
+  border-top: 1px solid rgba(37, 99, 235, 0.2);
+  border-bottom-color: rgba(37, 99, 235, 0.26);
   padding-left: calc(1.25rem - 2px);
   margin-left: 0;
   margin-right: 0;
-  padding-right: 0.75rem;
+  padding-right: 1rem;
   background-color: var(--accent-tint);
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    opacity 190ms var(--ease-out),
+    transform 190ms var(--ease-out);
+}
+
+.catalog-row-featured::before {
+  background-color: rgba(37, 99, 235, 0.08);
 }
 
 .catalog-row-featured::after {
@@ -1037,7 +1086,7 @@ button {
    7. 02 / PROCESS — NUMBERED EDITORIAL ROWS
 ---------------------------------------------------------------------------- */
 .process-list {
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--border-subtle);
 }
 
 .process-row {
@@ -1045,8 +1094,9 @@ button {
   grid-template-columns: 72px minmax(0, 1fr);
   gap: 20px;
   padding-block: 1.75rem;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--border-subtle);
   align-items: baseline;
+  transition: border-color 0.25s ease;
 }
 
 .process-num {
@@ -1079,16 +1129,18 @@ button {
 .standards-matrix {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  transition: border-color 0.25s ease;
 }
 
 .matrix-cell {
   padding: 2rem 2.25rem 2rem 0;
+  transition: border-color 0.25s ease;
 }
 
 .matrix-cell:nth-child(odd) {
-  border-right: 1px solid var(--border);
+  border-right: 1px solid var(--border-subtle);
 }
 
 .matrix-cell:nth-child(even) {
@@ -1097,7 +1149,7 @@ button {
 }
 
 .matrix-cell:nth-child(-n + 2) {
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .matrix-title {
@@ -1119,11 +1171,13 @@ button {
    9. 04 / FAQ — MINIMALIST HAIRLINE ACCORDION
 ---------------------------------------------------------------------------- */
 .faq-list {
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--border-subtle);
+  transition: border-color 0.25s ease;
 }
 
 .faq-item {
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--border-subtle);
+  transition: border-color 0.25s ease;
 }
 
 .faq-question-heading {
@@ -1223,7 +1277,8 @@ button {
 ---------------------------------------------------------------------------- */
 .direct-channels {
   margin-top: 2rem;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--border-subtle);
+  transition: border-color 0.25s ease;
 }
 
 .channel-row {
@@ -1231,7 +1286,8 @@ button {
   flex-direction: column;
   gap: 6px;
   padding-block: 16px;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--border-subtle);
+  transition: border-color 0.25s ease;
 }
 
 .channel-val {
@@ -1336,26 +1392,16 @@ button {
 .form-field select,
 .form-field textarea {
   width: 100%;
-  padding: 12px 0;
+  padding: 11px 14px;
   background-color: var(--bg-input);
-  border: none;
-  border-bottom: 1px solid var(--border);
-  border-radius: 0;
+  border: 1px solid var(--border-section);
+  border-radius: var(--radius);
   color: var(--text);
   font-size: 0.95rem;
   transition:
-    border-color var(--t-fast) var(--ease-out),
-    background-color var(--t-fast) var(--ease-out),
+    border-color 0.25s ease,
+    background-color 0.25s ease,
     box-shadow var(--t-fast) var(--ease-out);
-}
-
-/* Light Mode: Pure White Elevated Hairline Inputs */
-[data-theme='light'] .form-field input,
-[data-theme='light'] .form-field select,
-[data-theme='light'] .form-field textarea {
-  padding: 11px 14px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
 }
 
 .form-field input::placeholder,
@@ -1400,7 +1446,7 @@ button {
 .select-wrap::after {
   content: '';
   position: absolute;
-  right: 10px;
+  right: 14px;
   top: 50%;
   width: 6px;
   height: 6px;
@@ -1412,10 +1458,6 @@ button {
 
 .form-field select.is-highlighted {
   border-color: var(--accent);
-  box-shadow: 0 2px 0 0 var(--accent);
-}
-
-[data-theme='light'] .form-field select.is-highlighted {
   box-shadow: 0 0 0 2px var(--accent-tint);
 }
 
@@ -1437,16 +1479,12 @@ button {
 }
 
 .input-status-wrap input {
-  padding-right: 30px;
-}
-
-[data-theme='light'] .input-status-wrap input {
   padding-right: 38px;
 }
 
 .input-status-icon {
   position: absolute;
-  right: 4px;
+  right: 12px;
   top: 50%;
   transform: translateY(-50%);
   width: 20px;
@@ -1455,10 +1493,6 @@ button {
   align-items: center;
   justify-content: center;
   pointer-events: none;
-}
-
-[data-theme='light'] .input-status-icon {
-  right: 12px;
 }
 
 .status-svg {
@@ -1596,11 +1630,14 @@ button {
 .form-success {
   padding: 2rem;
   background-color: var(--bg-surface);
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-section);
   border-left: 2px solid var(--success-text);
   display: flex;
   flex-direction: column;
   gap: 14px;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease;
 }
 
 .form-success.is-animating {
@@ -1728,11 +1765,15 @@ button {
    11. FULL-VIEWPORT STATEMENT FOOTER (min-height: 100svh)
 ---------------------------------------------------------------------------- */
 .statement-footer {
+  width: 100%;
   min-height: 100svh;
   display: flex;
   flex-direction: column;
-  border-top: 1px solid var(--border);
-  background-color: var(--bg);
+  border-top: 1px solid var(--border-section);
+  background-color: var(--bg-footer);
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease;
 }
 
 .footer-frame {
@@ -1774,9 +1815,10 @@ button {
 }
 
 .footer-direct-actions {
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--border-subtle);
   display: flex;
   flex-direction: column;
+  transition: border-color 0.25s ease;
 }
 
 .footer-action-row {
@@ -1785,7 +1827,7 @@ button {
   justify-content: space-between;
   gap: 16px;
   padding-block: 18px;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--border-subtle);
   font-family: var(--font-mono);
   font-size: 0.8rem;
   letter-spacing: 0.06em;
@@ -1829,9 +1871,10 @@ button {
   align-items: center;
   gap: 16px 32px;
   padding-top: 22px;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--border-subtle);
   font-family: var(--font-mono);
   font-size: 0.7rem;
+  transition: border-color 0.25s ease;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--text-muted);
